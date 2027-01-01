@@ -42,28 +42,55 @@ function limitPhone(input){
 }
 
 var LOCATIONS=[
- "Aditya World City, NH 24 Ghaziabad — 201002",
- "Dadri — 203207",
- "Greater Noida — 201310",
- "Greater Noida West — 201318",
- "Noida — 201301",
- "Noida — 201310",
- "Noida Expressway — 201303",
- "Sikandrabad — 203205",
- "Surajpur — 201306",
- "Wave City, NH 24 Ghaziabad — 201010"
+ "Aditya World City, NH 24 Ghaziabad",
+ "Dadri",
+ "Greater Noida",
+ "Greater Noida West",
+ "Noida",
+ "Noida Expressway",
+ "Sikandrabad",
+ "Surajpur",
+ "Wave City, NH 24 Ghaziabad"
 ];
 
-function fillLocations(select){
+var RESTRICTED_PROPERTY_LOCATIONS=[
+ "Aditya World City, NH 24 Ghaziabad",
+ "Dadri",
+ "Wave City, NH 24 Ghaziabad",
+ "Sikandrabad",
+ "Surajpur"
+];
+
+var INDUSTRIAL_HIDDEN_LOCATIONS=[
+ "Aditya World City, NH 24 Ghaziabad",
+ "Greater Noida West",
+ "Noida Expressway",
+ "Wave City, NH 24 Ghaziabad"
+];
+
+function locationsForType(propertyType){
+ if(propertyType==="Residential"||propertyType==="Commercial")
+  return LOCATIONS.filter(function(location){return RESTRICTED_PROPERTY_LOCATIONS.indexOf(location)<0});
+ if(propertyType==="Industrial")
+  return LOCATIONS.filter(function(location){return INDUSTRIAL_HIDDEN_LOCATIONS.indexOf(location)<0});
+ return LOCATIONS.slice();
+}
+
+function fillLocations(select,propertyType){
+ var selected=select.value,available=locationsForType(propertyType);
  select.innerHTML="";
  select.appendChild(new Option("Choose a location",""));
 
- LOCATIONS.forEach(function(location){
+ available.forEach(function(location){
   select.appendChild(new Option(location,location));
  });
+
+ if(available.indexOf(selected)>-1)select.value=selected;
 }
 
-fillLocations(document.getElementById("hloc"));
+var homeLocation=document.getElementById("hloc"),homePropertyType=document.getElementById("ht");
+fillLocations(homeLocation,homePropertyType.value);
+homePropertyType.addEventListener("change",function(){fillLocations(homeLocation,this.value)});
 fillLocations(document.getElementById("property-enquiry-location"));
 
 /* PROPERTY DATA */
@@ -75,18 +102,16 @@ var DATA={
    "Builder Floor / Villa":"From ₹2 Cr onwards"
   }
  },
- "Commercial":{
-  "New Project":{
-   "Studio":"From ₹60 Lakh onwards",
-   "Office Space":"From ₹25 Lakh onwards",
-   "Retail Space":"From ₹60 Lakh onwards"
-  }
- },
  "Industrial":{
   "New Project":{
-   "Building":"From ₹25,000 per sq yard",
-   "Factory":"From ₹25,000 per sq yard",
-   "PEB Sheds":"From ₹25,000 per sq yard"
+   "Building":"From ₹18,000 per sq yard",
+   "Factory":"From ₹18,000 per sq yard",
+   "PEB Sheds":"From ₹18,000 per sq yard"
+  },
+  "Resale":{
+   "Building":"Contact for resale pricing",
+   "Factory":"Contact for resale pricing",
+   "PEB Sheds":"Contact for resale pricing"
   }
  },
  "Land/Plot":{
@@ -95,6 +120,18 @@ var DATA={
    "Commercial":"Contact for pricing",
    "Farmhouse":"From ₹60,000 per sq yard onwards",
    "Industrial":"From ₹90,000 per sq yard onwards"
+  },
+  "Resale":{
+   "Residential":"From ₹45,000 per sq yard onwards",
+   "Commercial":"From ₹45,000 per sq yard onwards",
+   "Farmhouse":"From ₹45,000 per sq yard onwards",
+   "Industrial":"From ₹45,000 per sq yard onwards"
+  }
+ },
+ "Commercial":{
+  "New Project":{
+   "Studio":"From ₹60 Lakh onwards",
+   "Office Space":"From ₹25 Lakh onwards"
   }
  }
 };
@@ -199,6 +236,7 @@ document.querySelectorAll(".pc .enq").forEach(function(button){
   selectedEnquiryProperty=button.getAttribute("data-q");
   propertyEnquiryName.textContent=selectedEnquiryProperty;
   propertyEnquiryForm.reset();
+  fillLocations(propertyEnquiryLocation,selectedEnquiryProperty);
   propertyEnquiryDialog.showModal();
   propertyEnquiryLocation.focus();
  });
