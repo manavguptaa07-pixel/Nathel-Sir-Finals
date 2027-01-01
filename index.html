@@ -85,7 +85,7 @@
 <symbol id="villa" viewBox="0 0 24 24"><path d="M2 12l10-8 10 8M5 10v10h14V10M10 20v-5h4v5"/></symbol>
 <symbol id="ck" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></symbol>
 <symbol id="star" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></symbol>
-<symbol id="wa" viewBox="0 0 24 24"><path d="M20.5 3.5A11.8 11.8 0 0 0 12.1 0C5.5 0 .1 5.4.1 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6a12 12 0 0 0 5.9 1.5h.1c6.6 0 12-5.4 12-12a11.8 11.8 0 0 0-3.7-8.4ZM12.1 22a10 10 0 0 1-5.1-1.4l-.4-.2-3.7 1 1-3.6-.3-.4a10 10 0 1 1 8.5 4.6Zm5.5-7.5c-.3-.2-1.7-.9-2-.9-.3-.1-.5-.2-.7.2-.2.3-.8.9-1 1.1-.2.2-.4.2-.7.1-.3-.2-1.2-.5-2.3-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.6c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.6-.1-.2-.7-1.6-.9-2.2-.2-.5-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.1 1.1-1.1 2.5s1.1 2.9 1.3 3.1c.2.2 2.1 3.2 5.1 4.5.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3Z"/></symbol>
+<symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M20.5 3.5A11.8 11.8 0 0 0 12.1 0C5.5 0 .1 5.4.1 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6a12 12 0 0 0 5.9 1.5h.1c6.6 0 12-5.4 12-12a11.8 11.8 0 0 0-3.7-8.4ZM12.1 22a10 10 0 0 1-5.1-1.4l-.4-.2-3.7 1 1-3.6-.3-.4a10 10 0 1 1 8.5 4.6Zm5.5-7.5c-.3-.2-1.7-.9-2-.9-.3-.1-.5-.2-.7.2-.2.3-.8.9-1 1.1-.2.2-.4.2-.7.1-.3-.2-1.2-.5-2.3-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.6c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.6-.1-.2-.7-1.6-.9-2.2-.2-.5-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.1 1.1-1.1 2.5s1.1 2.9 1.3 3.1c.2.2 2.1 3.2 5.1 4.5.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3Z"/></symbol>
 </defs>
 </svg>
 
@@ -134,9 +134,9 @@
 <label>Property type
 <select id="ht">
 <option>Residential</option>
-<option>Commercial</option>
 <option>Industrial</option>
 <option>Land/Plot</option>
+<option>Commercial</option>
 </select>
 </label>
 <label>Category<select id="hc"></select></label>
@@ -292,12 +292,12 @@
 <h2>What Makes Us Different?</h2>
 <p class="different-intro">We Don't Just Build Properties, We Create Spaces That Inspire Living.</p>
 <div class="grid">
-<div class="card"><div class="ic"><svg class="i"><use href="#hm"/></svg></div><h3>Vastu Shastra</h3><p>Thoughtfully planned spaces aligned with Vastu principles.</p></div>
 <div class="card"><div class="ic"><svg class="i"><use href="#bld"/></svg></div><h3>Smart Architecture</h3><p>Modern, functional and aesthetically designed structures.</p></div>
 <div class="card"><div class="ic"><svg class="i"><use href="#shield"/></svg></div><h3>Quality Construction</h3><p>Premium materials and attention to every detail.</p></div>
 <div class="card"><div class="ic"><svg class="i"><use href="#villa"/></svg></div><h3>Interior Designing</h3><p>Beautiful, comfortable and practical living spaces.</p></div>
 <div class="card"><div class="ic"><svg class="i"><use href="#target"/></svg></div><h3>Space Planning</h3><p>Intelligent layouts that maximise every corner.</p></div>
 <div class="card"><div class="ic"><svg class="i"><use href="#key"/></svg></div><h3>Complete Real Estate Solutions</h3><p>From property selection to planning, construction and delivery.</p></div>
+<div class="card"><div class="ic"><svg class="i"><use href="#hm"/></svg></div><h3>Vastu Shastra</h3><p>Thoughtfully planned spaces aligned with Vastu principles.</p></div>
 </div>
 <p class="different-tagline">We Plan It. We Design It. We Build It. We Deliver It.</p>
 </div></div>
@@ -320,9 +320,9 @@
 <div class="pf" role="group" aria-label="Filter by property type">
 <button type="button" data-k="all" aria-pressed="true">All</button>
 <button type="button" data-k="res" aria-pressed="false">Residential</button>
-<button type="button" data-k="com" aria-pressed="false">Commercial</button>
 <button type="button" data-k="ind" aria-pressed="false">Industrial</button>
 <button type="button" data-k="land" aria-pressed="false">Land/Plot</button>
+<button type="button" data-k="com" aria-pressed="false">Commercial</button>
 </div>
 
 <div class="pt">
@@ -343,12 +343,14 @@
 <div class="pch"><div class="ic"><svg class="i"><use href="#bank"/></svg></div><div class="t"><h3>Industrial</h3><p>New industrial projects for operations and investment.</p></div><button class="btn enq" type="button" data-q="Industrial">Enquire</button></div>
 <div class="opts">
 <div class="opt"><div class="oh"><b>New Project</b><span class="tag buy">Category</span></div><div><div class="lb">Specifications</div><div class="sp2"><span>Building</span><span>Factory</span><span>PEB Sheds</span></div></div><div class="rw"><div><span class="nm">Building</span><span class="pv"><b>₹25,000</b><small>per sq yard</small></span></div><div><span class="nm">Factory</span><span class="pv"><b>₹25,000</b><small>per sq yard</small></span></div><div><span class="nm">PEB Sheds</span><span class="pv"><b>₹25,000</b><small>per sq yard</small></span></div></div></div>
+<div class="opt"><div class="oh"><b>Resale</b><span class="tag buy">Category</span></div><div><div class="lb">Specifications</div><div class="sp2"><span>Building</span><span>Factory</span><span>PEB Sheds</span></div></div><div class="rw"><div><span class="nm">Building</span><span class="pv"><b>Contact for pricing</b></span></div><div><span class="nm">Factory</span><span class="pv"><b>Contact for pricing</b></span></div><div><span class="nm">PEB Sheds</span><span class="pv"><b>Contact for pricing</b></span></div></div></div>
 </div></div>
 
 <div class="pc" data-k="land">
-<div class="pch"><div class="ic"><svg class="i"><use href="#plot"/></svg></div><div class="t"><h3>Land/Plot</h3><p>New plots for residential, commercial, farmhouse and industrial use.</p></div><button class="btn enq" type="button" data-q="Land/Plot">Enquire</button></div>
+<div class="pch"><div class="ic"><svg class="i"><use href="#plot"/></svg></div><div class="t"><h3>Land/Plot</h3><p>New and resale plots for residential, commercial, farmhouse and industrial use.</p></div><button class="btn enq" type="button" data-q="Land/Plot">Enquire</button></div>
 <div class="opts">
 <div class="opt"><div class="oh"><b>New Project</b><span class="tag buy">Category</span></div><div><div class="lb">Specifications</div><div class="sp2"><span>Residential</span><span>Commercial</span><span>Farmhouse</span><span>Industrial</span></div></div><div class="rw"><div><span class="nm">Residential</span><span class="pv"><b>₹35,000</b><small>per sq yard onwards</small></span></div><div><span class="nm">Commercial</span><span class="pv"><b>Contact for pricing</b></span></div><div><span class="nm">Farmhouse</span><span class="pv"><b>₹60,000</b><small>per sq yard onwards</small></span></div><div><span class="nm">Industrial</span><span class="pv"><b>₹90,000</b><small>per sq yard onwards</small></span></div></div></div>
+<div class="opt"><div class="oh"><b>Resale</b><span class="tag buy">Category</span></div><div><div class="lb">Specifications</div><div class="sp2"><span>Residential</span><span>Commercial</span><span>Farmhouse</span><span>Industrial</span></div></div><div class="rw"><div><span class="nm">Residential</span><span class="pv"><b>₹45,000</b><small>per sq yard onwards</small></span></div><div><span class="nm">Commercial</span><span class="pv"><b>₹45,000</b><small>per sq yard onwards</small></span></div><div><span class="nm">Farmhouse</span><span class="pv"><b>₹45,000</b><small>per sq yard onwards</small></span></div><div><span class="nm">Industrial</span><span class="pv"><b>₹45,000</b><small>per sq yard onwards</small></span></div></div></div>
 </div></div>
 
 </div></div>
@@ -414,7 +416,7 @@
 <label>Phone number<input id="p" name="phone" type="tel" autocomplete="tel" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" aria-describedby="p-error" required></label>
 <small id="p-error" class="phone-error" aria-live="polite"></small>
 <label>I am looking for<select id="t" name="property_type" required>
-<option>Residential</option><option>Commercial</option><option>Industrial</option><option>Land/Plot</option>
+<option>Residential</option><option>Industrial</option><option>Land/Plot</option><option>Commercial</option>
 </select></label>
 <label>Category<select id="c" name="category" required></select></label>
 <label id="sw">Specification<select id="sp" name="specification"></select></label>
